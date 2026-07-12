@@ -1,0 +1,12 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # Disallow printing in production code. `debugPrint` is fine.
+    avoid_print: true
+    # Prefer final over var where possible.
+    prefer_final_locals: true
+    # All public APIs should be documented.
+    public_member_api_docs: false  # too noisy for Phase 1; revisit in Phase 2
+    # Use super parameters where it improves clarity.
+    use_super_parameters: true

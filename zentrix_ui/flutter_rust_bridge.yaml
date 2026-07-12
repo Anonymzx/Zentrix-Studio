@@ -1,0 +1,26 @@
+# flutter_rust_bridge v2 configuration.
+#
+# `flutter_rust_bridge_codegen generate` reads this file to know
+#   - which Rust crate to scan (`rust_root`),
+#   - which entry-point file holds the bridge surface (`rust_input`),
+#   - where to write the generated Dart (`dart_output`).
+#
+# Relative paths are resolved from the directory containing this file.
+# Because `flutter_rust_bridge_codegen` is typically invoked from
+# `zentrix_ui/`, we anchor the paths to the repository root using
+# a parent-directory reference.
+
+rust_root: "../"
+rust_input: "crate::bridge"
+# `rust_input` accepts either a file path or a fully-qualified module
+# reference (`crate::bridge`). The codegen will follow `pub use`
+# re-exports to find the public surface.
+
+dart_output: "../zentrix_ui/lib/src/bridge/"
+dart3: true
+c_output: "../zentrix_ui/native/"
+
+# The generator emits one Dart file per Rust module it scans. The
+# default `bridge.dart` will be overwritten on every run; the others
+# (`bridge_project.dart`, `bridge_transport.dart`, ...) are
+# added as we expand the surface.

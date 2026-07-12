@@ -1,0 +1,69 @@
+[package]
+name = "zentrix_core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Zentrix Studio core engine: media decode, GPU render, audio mix, and the FFI bridge surface."
+
+[lib]
+# We do NOT set `crate-type = ["cdylib"]` for the core crate because it
+# is *consumed* by the Flutter app via dynamic loading on Windows/Linux
+# and via JNI on Android. `flutter_rust_bridge_codegen` produces the
+# per-platform build scripts that handle the dynamic-library output.
+
+[dependencies]
+tokio = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# FFI bridge — required at compile time so the codegen hook can see it.
+flutter_rust_bridge = { workspace = true }
+
+# ID generation for timeline entities (Clip/Track/Project). Used by
+# the serde-derived `Project` model in `engine::timeline`.
+uuid = { workspace = true }
+
+# Zero-copy casts between Rust slices and `bytemuck`-friendly
+# GPU-friendly POD types. Required by the wgpu renderer.
+bytemuck = { workspace = true, features = ["derive"] }
+
+# Media / GPU. Heavy native dependencies (FFmpeg headers, audio
+# backends, Vulkan drivers) are *off by default* so a fresh
+# contributor can `cargo test` the PoC without installing them. The
+# mock path is **on by default** so the project compiles and runs
+# on a clean machine with zero native deps — the mock decoder +
+# mock renderer keep the bridge working out of the box.
+wgpu = { workspace = true, optional = true }
+ffmpeg-next = { workspace = true, optional = true }
+cpal = { workspace = true, optional = true }
+rubato = { workspace = true, optional = true }
+
+[features]
+# Default Phase-3 build: bridge + mock decoder/renderer + timeline
+# model. Compiles on a clean machine with no native deps.
+default = ["mock"]
+# Mock decoder/renderer — keeps the bridge working without
+# FFmpeg/Vulkan. Useful as a deterministic fallback in production
+# when the native stack fails to initialise.
+mock = []
+# Phase 3+: turn on the real FFmpeg-backed decoder (needs FFmpeg
+# dev headers on host). The dispatcher in `decoder::Decoder` picks
+# this implementation at runtime.
+media = ["dep:ffmpeg-next", "mock"]
+# Phase 3+: turn on the wgpu renderer.
+gpu = ["dep:wgpu", "mock"]
+# Phase 3+: turn on the audio mixer.
+audio = ["dep:cpal", "dep:rubato"]
+# Convenience: turn everything on for a "full" build. The mock
+# paths are still on so a failure in one of the native impls
+# falls back gracefully.
+full = ["media", "gpu", "audio"]
+
+[dev-dependencies]
+# Integration tests under `tests/` use these.
+tokio = { workspace = true, features = ["macros", "rt"] }

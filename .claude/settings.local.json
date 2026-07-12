@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p zentrix_core/src/engine zentrix_core/src/decoder zentrix_core/src/renderer zentrix_core/src/effects zentrix_core/src/audio zentrix_core/src/bridge zentrix_core/shaders zentrix_core/tests zentrix_core/native zentrix_ui/lib/src/screens zentrix_ui/lib/src/widgets zentrix_ui/lib/src/state zentrix_ui/lib/src/models zentrix_ui/lib/src/bridge zentrix_ui/lib/src/theme zentrix_ui/test zentrix_effects/src zentrix_effects/examples/blur zentrix_effects/examples/fade zentrix_effects/examples/zoom zentrix_effects/wasm docs/architecture docs/api docs/runbooks)",
+      "Bash(find . -type d -not -path '*/\\\\.*')",
+      "Bash(cargo --version)",
+      "Bash(flutter --version)",
+      "Bash(dart --version)",
+      "Bash(flutter pub *)",
+      "Bash(dart analyze *)"
+    ]
+  }
+}

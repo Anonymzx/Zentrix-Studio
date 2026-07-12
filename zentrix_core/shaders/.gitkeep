@@ -1,0 +1,9 @@
+// Placeholder for the WGSL compute shader library.
+//
+// Each effect will live in its own .wgsl file and be embedded at
+// compile time via:
+//
+//     pub const BLUR_WGSL: &str = include_str!("../../shaders/blur.wgsl");
+//
+// Keeping the WGSL in a separate file gives us proper editor syntax
+// highlighting in tools like the RustRover/VSCode WGSL extension.

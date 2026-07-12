@@ -1,0 +1,7 @@
+# Pin the Rust toolchain so every contributor compiles the same code.
+# `wgpu 22` requires Rust >= 1.75; we require 1.79 for the `const` block
+# improvements in the wgpu init code (Phase 3+).
+[toolchain]
+channel = "1.79.0"
+components = ["rustfmt", "clippy", "rust-src"]
+profile = "minimal"

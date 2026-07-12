@@ -1,0 +1,85 @@
+# Zentrix Studio — `cargo-make` task runner.
+#
+# Install once:    cargo install cargo-make
+# Then run:        cargo make <task>
+#
+# All paths are relative to the repo root.
+
+[env]
+# RUSTFLAGS are inherited by every `cargo` task below.
+CARGO_TERM_COLOR = "always"
+
+# ----------------------------------------------------------------------------
+# Phase 1 — quick checks
+# ----------------------------------------------------------------------------
+
+[tasks.test]
+description = "Run the full workspace test suite (Phase 1 stubs only)."
+command = "cargo"
+args = ["test", "--workspace"]
+
+[tasks.test-core]
+description = "Run the core engine tests (proves the FFI PoC works)."
+command = "cargo"
+args = ["test", "-p", "zentrix_core"]
+
+[tasks.lint]
+description = "Format check + clippy (best-effort)."
+run_task = [
+    { name = "fmt" },
+    { name = "clippy" },
+]
+
+[tasks.fmt]
+description = "rustfmt check across the workspace."
+command = "cargo"
+args = ["fmt", "--all", "--check"]
+
+[tasks.clippy]
+description = "clippy with -D warnings on every workspace member."
+command = "cargo"
+args = ["clippy", "--workspace", "--all-targets", "--", "-D", "warnings"]
+
+# ----------------------------------------------------------------------------
+# Flutter (requires a working `flutter` on PATH)
+# ----------------------------------------------------------------------------
+
+[tasks.frb-generate]
+description = "Regenerate Dart FFI bindings from the Rust bridge surface."
+command = "flutter_rust_bridge_codegen"
+args = ["generate"]
+cwd = "zentrix_ui"
+
+[tasks.flutter-analyze]
+description = "Run `dart analyze` in the Flutter project."
+command = "dart"
+args = ["analyze"]
+cwd = "zentrix_ui"
+
+[tasks.flutter-test]
+description = "Run the Flutter test suite."
+command = "flutter"
+args = ["test"]
+cwd = "zentrix_ui"
+
+# ----------------------------------------------------------------------------
+# Convenience
+# ----------------------------------------------------------------------------
+
+[tasks.check]
+description = "Run every static check in sequence (no native deps needed)."
+run_task = [
+    { name = "fmt" },
+    { name = "clippy" },
+    { name = "test-core" },
+]
+
+[tasks.ci]
+description = "Full CI run: fmt + clippy + tests + flutter analyze + flutter test."
+run_task = [
+    { name = "fmt" },
+    { name = "clippy" },
+    { name = "test" },
+    { name = "flutter-analyze" },
+    { name = "flutter-test" },
+]

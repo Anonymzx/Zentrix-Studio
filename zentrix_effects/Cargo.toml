@@ -1,0 +1,35 @@
+[package]
+name = "zentrix_effects"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "User-authored WASM effect plugins for Zentrix Studio"
+
+# WASM effects must be built as Rust dynamic libraries, not executables.
+# `cdylib` is required for `wasm-bindgen` to emit a loadable `.wasm` file.
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Host bindings — only available when the effect is compiled with the
+# wasm32 target. The engine provides these from the wasmtime host
+# import table.
+wasm-bindgen = "0.2"
+
+# Serialization for parameter manifests.
+serde = { workspace = true }
+serde-wasm-bindgen = "0.6"
+
+# Workspace-wide utilities.
+thiserror = { workspace = true }
+
+# === Profile: optimise for size, since these run in a sandbox ========
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

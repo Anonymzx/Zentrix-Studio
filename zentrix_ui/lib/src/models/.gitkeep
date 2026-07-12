@@ -1,0 +1,2 @@
+// Placeholder for the future Dart data models. Phase 3 will mirror
+// the Rust project model (`Project`, `Track`, `Clip`, `Effect`).

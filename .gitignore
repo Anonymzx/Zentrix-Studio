@@ -1,0 +1,44 @@
+# ----- Rust -----
+target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# ----- Flutter / Dart -----
+zentrix_ui/.dart_tool/
+zentrix_ui/.flutter-plugins
+zentrix_ui/.flutter-plugins-dependencies
+zentrix_ui/.packages
+zentrix_ui/.pub-cache/
+zentrix_ui/.pub/
+zentrix_ui/build/
+zentrix_ui/.idea/
+zentrix_ui/.vscode/
+
+# Generated FFI bindings — they are produced by codegen, not by hand.
+zentrix_ui/lib/src/bridge/*.freezed.dart
+zentrix_ui/lib/src/bridge/*.g.dart
+
+# ----- Flutter_rust_bridge artifacts -----
+zentrix_core/frb_generated.*
+zentrix_core/src/frb_*.dart
+zentrix_ui/lib/src/bridge/*.dart
+!zentrix_ui/lib/src/bridge/bridge.dart
+*.h
+*.so
+*.dll
+*.dylib
+*.d
+*.a
+
+# WASM builds
+zentrix_effects/wasm/*.wasm
+zentrix_effects/target/
+
+# ----- OS / IDE -----
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.iml
