@@ -8,4 +8,6 @@ pub mod playback;
 pub mod timeline;
 
 pub use playback::{Engine, EngineError};
-pub use timeline::{Clip, Project, ProjectSettings, Track};
+pub use timeline::{
+    Clip, Project, ProjectSettings, Track, TrackError, TrackKind,
+};

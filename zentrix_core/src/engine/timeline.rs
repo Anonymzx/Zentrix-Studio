@@ -118,6 +118,45 @@ impl Project {
     }
 }
 
+/// Discriminates a `Track` as carrying video or audio clips.
+///
+/// Type constraint is enforced at `Track::add_clip` time, not at
+/// `Clip` construction — `Clip` is just data.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum TrackKind {
+    Video,
+    Audio,
+}
+
+/// User-facing errors raised by `Track` mutation methods.
+///
+/// The bridge maps these into `BridgeError::Validation` for the
+/// Flutter side to `debugPrint`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum TrackError {
+    /// Clip's source-kind (inferred from file extension) does not
+    /// match the track's kind.
+    WrongKind,
+    /// No clip with the given id exists on this track.
+    NoSuchClip,
+    /// The new clip's `[timeline_start_ms, timeline_start_ms +
+    /// duration_ms)` interval overlaps an existing clip on this
+    /// track.
+    Overlap,
+}
+
+impl std::fmt::Display for TrackError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::WrongKind => write!(f, "clip kind does not match track kind"),
+            Self::NoSuchClip => write!(f, "no such clip on this track"),
+            Self::Overlap => write!(f, "clip overlaps an existing clip"),
+        }
+    }
+}
+
+impl std::error::Error for TrackError {}
+
 #[cfg(test)]
 mod tests {
     use super::*;
